@@ -37,13 +37,13 @@ export function DemoStage({
           <img
             src={data.screenshotMobile ?? data.screenshot}
             alt={site.name}
-            className="absolute inset-0 size-full object-cover object-top grayscale md:hidden"
+            className="absolute inset-0 size-full object-cover object-top md:hidden"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={data.screenshot}
             alt=""
-            className="absolute inset-0 hidden size-full object-cover object-left-top grayscale md:block"
+            className="absolute inset-0 hidden size-full object-cover object-left-top md:block"
           />
         </>
       ) : (
