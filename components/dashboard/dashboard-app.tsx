@@ -37,13 +37,12 @@ import { cn } from "@/lib/utils";
 import type { LeadStatus, SectorData } from "./sample-data";
 
 const statusStyle: Record<LeadStatus, string> = {
-  nieuw: "bg-coral/30 text-ink",
-  gebeld: "bg-brand-soft text-brand",
-  gewonnen: "bg-emerald-100 text-emerald-800",
-  verloren: "bg-muted text-muted-foreground",
+  nieuw: "bg-ink text-white",
+  gebeld: "border-ink bg-white text-ink",
+  gewonnen: "border-2 border-ink bg-white font-bold text-ink",
+  verloren: "bg-white text-ink line-through",
 };
 const statuses: LeadStatus[] = ["nieuw", "gebeld", "gewonnen", "verloren"];
-const colors = ["#15405c", "#0f766e", "#7c3aed", "#be123c", "#c2410c", "#334155"];
 const initials = (name: string) => name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
 type Page = "leads" | "chats" | "knowledge" | "options" | "look" | "alerts" | "plan";
@@ -55,7 +54,6 @@ export function DashboardApp({ data }: { data: SectorData }) {
   const [on, setOn] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(data.skills.map((s) => [s.key, s.locked || data.defaultOn.includes(s.key)])),
   );
-  const [color, setColor] = useState(colors[0]);
   const [name, setName] = useState(data.company);
   const [emailTo, setEmailTo] = useState("info@voorbeeld.nl");
   const [whatsapp, setWhatsapp] = useState(false);
@@ -63,7 +61,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
   const count = (s: LeadStatus) => leads.filter((l) => l.status === s).length;
   const open = leads.find((l) => l.id === openId) ?? leads[0];
   const setStatus = (id: number, status: LeadStatus) => setLeads((all) => all.map((l) => (l.id === id ? { ...l, status } : l)));
-  const tint = (el: HTMLElement | null) => el?.style.setProperty("--demo-brand", color);
+  const tint = (el: HTMLElement | null) => el?.style.setProperty("--demo-brand", "#000000");
 
   const nav: { group: string; items: { key: Page; label: string; icon: typeof Inbox }[] }[] = [
     { group: "Overzicht", items: [{ key: "leads", label: "Aanvragen", icon: Inbox }, { key: "chats", label: "Gesprekken", icon: MessageSquare }] },
@@ -83,7 +81,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
               </span>
               Mooi Assistent
             </Link>
-            <div className="rounded-lg bg-muted/60 p-3 text-sm">
+            <div className="rounded-lg border p-3 text-sm">
               <div className="font-medium">{name}</div>
               <div className="text-xs text-muted-foreground">{data.label}</div>
             </div>
@@ -100,7 +98,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
                           <Icon />
                           {label}
                         </SidebarMenuButton>
-                        {key === "leads" && count("nieuw") > 0 && <SidebarMenuBadge className="bg-coral text-ink">{count("nieuw")}</SidebarMenuBadge>}
+                        {key === "leads" && count("nieuw") > 0 && <SidebarMenuBadge className="bg-white text-ink! ring-1 ring-black">{count("nieuw")}</SidebarMenuBadge>}
                       </SidebarMenuItem>
                     ))}
                   </SidebarMenu>
@@ -109,11 +107,11 @@ export function DashboardApp({ data }: { data: SectorData }) {
             ))}
           </SidebarContent>
           <SidebarFooter className="p-4">
-            <Badge variant="secondary" className="w-fit bg-coral/30">Prototype · voorbeeldgegevens</Badge>
+            <Badge variant="secondary" className="w-fit ">Prototype · voorbeeldgegevens</Badge>
           </SidebarFooter>
         </Sidebar>
 
-        <SidebarInset className="bg-muted/40">
+        <SidebarInset className="bg-background">
           <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background px-4">
             <SidebarTrigger />
             <Separator orientation="vertical" className="h-5" />
@@ -164,7 +162,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
                   </TableHeader>
                   <TableBody>
                     {leads.map((l) => (
-                      <TableRow key={l.id} onClick={() => setOpenId(l.id)} className={cn("cursor-pointer", open.id === l.id && "bg-brand-soft/50")}>
+                      <TableRow key={l.id} onClick={() => setOpenId(l.id)} className={cn("cursor-pointer", open.id === l.id && "outline-2 -outline-offset-2 outline-black")}>
                         <TableCell>
                           <div className="flex items-center gap-3">
                             <Avatar><AvatarFallback>{initials(l.name)}</AvatarFallback></Avatar>
@@ -196,7 +194,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
                 <CardDescription className="flex items-center gap-2"><Phone className="size-4" />{open.phone}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="rounded-xl bg-brand-soft/60 p-3 text-sm">
+                <div className="rounded-xl border p-3 text-sm">
                   <div className="font-semibold">{open.kind}</div>
                   <div className="text-muted-foreground">{open.summary}</div>
                 </div>
@@ -211,7 +209,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
                   <h3 className="mb-2 text-sm font-semibold">Gesprek</h3>
                   <ul className="space-y-2 text-sm">
                     {open.transcript.map((m, i) => (
-                      <li key={i} className={cn("max-w-[90%] rounded-2xl px-3 py-2", m.from === "klant" ? "ml-auto bg-brand text-white" : "bg-muted")}>
+                      <li key={i} className={cn("max-w-[90%] rounded-2xl px-3 py-2", m.from === "klant" ? "ml-auto bg-brand text-white" : "border")}>
                         {m.text}
                       </li>
                     ))}
@@ -229,7 +227,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
               <CardContent className="space-y-5">
                 <div className="grid grid-cols-3 gap-3 text-center">
                   {[["128", "gesprekken"], ["34", "aanvragen"], ["27%", "wordt aanvraag"]].map(([v, k]) => (
-                    <div key={k} className="rounded-xl bg-muted/60 py-4">
+                    <div key={k} className="rounded-xl border py-4">
                       <div className="text-3xl font-bold">{v}</div>
                       <div className="text-xs text-muted-foreground">{k}</div>
                     </div>
@@ -246,7 +244,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   {data.questions.map((x) => (
-                    <li key={x.q} className="flex items-center justify-between gap-3 rounded-xl bg-muted/60 px-4 py-2.5">
+                    <li key={x.q} className="flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5">
                       <span>{x.q}</span>
                       <span className="font-semibold">{x.n}×</span>
                     </li>
@@ -325,32 +323,18 @@ export function DashboardApp({ data }: { data: SectorData }) {
                   <Input id="company" value={name} onChange={(e) => setName(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Kleur</Label>
-                  <div className="flex gap-2">
-                    {colors.map((c) => (
-                      <button
-                        key={c}
-                        aria-label={c}
-                        onClick={() => setColor(c)}
-                        ref={(el) => el?.style.setProperty("background-color", c)}
-                        className={cn("size-9 rounded-full ring-offset-2 transition", color === c && "ring-2 ring-ink")}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div className="space-y-2">
                   <Label>Eerste bubbels</Label>
                   {data.bubbles.map((b) => <Input key={b} defaultValue={b} />)}
                 </div>
               </CardContent>
             </Card>
-            <Card ref={tint} className="relative min-h-80 overflow-hidden bg-linear-to-br from-muted to-background">
+            <Card ref={tint} className="relative min-h-80 overflow-hidden bg-background">
               <CardHeader><CardDescription>Zo ziet het eruit op je site</CardDescription></CardHeader>
               <div className="absolute right-5 bottom-5 flex flex-col items-end gap-2">
                 {data.bubbles.slice(0, 2).map((b) => (
-                  <div key={b} className="w-64 rounded-2xl bg-white px-4 py-2.5 text-sm shadow-lg ring-1 ring-black/5">{b}</div>
+                  <div key={b} className="w-64 rounded-2xl bg-white px-4 py-2.5 text-sm ring-1 ring-black">{b}</div>
                 ))}
-                <div className="flex size-16 items-center justify-center rounded-3xl bg-(--demo-brand) text-white shadow-xl">
+                <div className="btn-shine flex size-16 items-center justify-center rounded-3xl bg-(--demo-brand) text-white">
                   <VoiceBars className="h-7" />
                 </div>
               </div>
@@ -376,7 +360,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
             <Card>
               <CardHeader><CardTitle>Zo ziet de mail eruit</CardTitle></CardHeader>
               <CardContent>
-                <pre className="overflow-x-auto rounded-xl bg-muted/60 p-4 text-sm whitespace-pre-wrap">{`Aan: ${emailTo}\nOnderwerp: ${data.mailSubject}\n\n${data.mailBody}`}</pre>
+                <pre className="overflow-x-auto rounded-xl border p-4 text-sm whitespace-pre-wrap">{`Aan: ${emailTo}\nOnderwerp: ${data.mailSubject}\n\n${data.mailBody}`}</pre>
               </CardContent>
             </Card>
           </section>

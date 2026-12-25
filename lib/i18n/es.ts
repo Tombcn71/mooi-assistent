@@ -7,7 +7,7 @@ export const es = {
   nav: {
     links: [
       { href: "#workflow", label: "Qué hace" },
-      { href: "#voice", label: "Voz" },
+      { href: "#how", label: "Cómo funciona" },
       { href: "#dashboard", label: "Panel" },
       { href: "#faq", label: "Preguntas" },
     ],

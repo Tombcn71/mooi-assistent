@@ -2,7 +2,6 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 import { Navbar } from "./navbar";
 import { Hero } from "./hero";
 import { Workflow } from "./workflow";
-import { VoiceSection } from "./voice-section";
 import { HowItWorks } from "./how-it-works";
 import { DashboardPreview } from "./dashboard-preview";
 import { Faq } from "./faq";
@@ -17,9 +16,8 @@ export function Home({ lang }: { lang: Locale }) {
       <main className="flex-1">
         <Hero t={t} lang={lang} />
         <Workflow t={t} />
-        <VoiceSection t={t} />
-        <DashboardPreview t={t} />
         <HowItWorks t={t} />
+        <DashboardPreview t={t} />
         <Faq t={t} />
         <Cta t={t} />
       </main>

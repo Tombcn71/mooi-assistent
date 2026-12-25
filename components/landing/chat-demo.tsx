@@ -60,7 +60,7 @@ export function ChatDemo({ chat }: { chat: Dict["gestoria"]["chat"] }) {
   const showUser = phase === "sent" || phase === "thinking" || phase === "answering";
 
   return (
-    <div className="mx-auto flex h-[36rem] w-full max-w-md flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-2xl shadow-brand/20">
+    <div className="mx-auto flex h-[36rem] w-full max-w-md flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground">
       <div className="relative flex items-center gap-4 overflow-hidden bg-linear-to-r from-brand to-brand-glow px-5 py-4 text-white">
         <span
           aria-hidden
@@ -71,39 +71,39 @@ export function ChatDemo({ chat }: { chat: Dict["gestoria"]["chat"] }) {
         </div>
         <div className="relative">
           <p className="text-sm font-bold tracking-widest uppercase">{chat.title}</p>
-          <p className="text-xs text-white/80">{chat.subtitle}</p>
+          <p className="text-xs text-white">{chat.subtitle}</p>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 overflow-hidden px-5 py-6 text-[0.95rem] bg-brand-soft/45">
-        <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-3">
+      <div className="flex flex-1 flex-col gap-3 overflow-hidden px-5 py-6 text-[0.95rem] bg-white">
+        <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-3">
           {greeting ? chat.greeting.slice(0, chars) : chat.greeting}
           {greeting && <span className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-blink bg-foreground" />}
         </div>
         {speaking && (
           <div className="flex flex-wrap gap-2">
             {quickReplies.map((q) => (
-              <span key={q} className="rounded-full bg-white px-3.5 py-1.5 text-sm text-ink shadow-sm ring-1 ring-black/5">
+              <span key={q} className="rounded-full bg-white px-3.5 py-1.5 text-sm text-ink ring-1 ring-black">
                 {q}
               </span>
             ))}
           </div>
         )}
         {showUser && (
-          <div className="ml-auto flex max-w-[85%] items-center gap-2 rounded-2xl rounded-br-sm bg-brand-soft px-4 py-2.5">
+          <div className="ml-auto flex max-w-[85%] items-center gap-2 rounded-2xl rounded-br-sm bg-ink px-4 text-white py-2.5">
             <Mic className="size-4 shrink-0 text-muted-foreground" />
             {question}
           </div>
         )}
         {phase === "thinking" && (
-          <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-3.5">
+          <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-3.5">
             <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground" />
             <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:150ms]" />
             <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:300ms]" />
           </div>
         )}
         {phase === "answering" && (
-          <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-2.5">
+          <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-2.5">
             {answer.slice(0, chars)}
             {chars < answer.length && (
               <span className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-blink bg-foreground" />
@@ -111,7 +111,7 @@ export function ChatDemo({ chat }: { chat: Dict["gestoria"]["chat"] }) {
           </div>
         )}
         {phase === "answering" && chars >= answer.length && (
-          <div className="flex w-fit items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          <div className="flex w-fit items-center gap-1.5 rounded-full border border-foreground px-3 py-1.5 text-xs font-medium text-foreground">
             <CheckCircle2 className="size-3.5" /> {result}
           </div>
         )}
@@ -132,11 +132,11 @@ export function ChatDemo({ chat }: { chat: Dict["gestoria"]["chat"] }) {
           )}
         </div>
         <div className="relative">
-          {speaking && <span className="absolute inset-0 animate-ring rounded-full bg-brand/30 motion-reduce:hidden" />}
+          {speaking && <span className="absolute inset-0 animate-ring rounded-full border-2 border-brand motion-reduce:hidden" />}
           <div
             className={cn(
               "relative flex size-12 items-center justify-center rounded-full",
-              speaking ? "bg-brand-soft text-brand" : "border text-muted-foreground",
+              speaking ? "bg-ink text-white" : "border text-muted-foreground",
             )}
           >
             {speaking ? <Mic className="size-5" /> : <SendHorizontal className="size-5" />}

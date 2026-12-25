@@ -218,7 +218,7 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
             <button
               key={item.question}
               onClick={() => openChat(item.question)}
-              className="animate-in fade-in slide-in-from-bottom-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl bg-white px-5 py-3 text-left md:w-72 text-[0.95rem] text-ink shadow-sm ring-1 ring-black/5 transition-colors hover:bg-brand-glow/30"
+              className="animate-in fade-in slide-in-from-bottom-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl bg-white px-5 py-3 text-left md:w-72 text-[0.95rem] text-ink ring-1 ring-black transition-colors hover:bg-ink hover:text-white"
             >
               {item.question}
             </button>
@@ -229,7 +229,7 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
               setMobileSuggest(false);
             }}
             aria-label={w.close}
-            className="flex size-8 items-center justify-center rounded-full bg-white text-ink/70 shadow-sm ring-1 ring-black/5 hover:text-ink"
+            className="flex size-8 items-center justify-center rounded-full bg-white text-ink ring-1 ring-black hover:text-ink"
           >
             <X className="size-4" />
           </button>
@@ -241,13 +241,13 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
           <button
             onClick={() => openChat()}
             aria-label={w.open}
-            className="fixed bottom-5 left-5 z-40 hidden size-20 items-center justify-center rounded-3xl bg-brand-glow text-white shadow-xl shadow-brand/30 transition hover:scale-105 md:flex"
+            className="fixed bottom-5 left-5 z-40 hidden size-20 items-center justify-center rounded-3xl bg-brand-glow text-white transition hover:scale-105 md:flex md:animate-wiggle motion-reduce:animate-none"
           >
             <VoiceBars className="h-9" />
           </button>
           <button
             onClick={() => setMobileSuggest((v) => !v)}
-            className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 overflow-hidden rounded-full bg-brand-glow px-6 py-3.5 font-semibold whitespace-nowrap text-white shadow-lg md:hidden"
+            className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 overflow-hidden rounded-full bg-brand-glow px-6 py-3.5 font-semibold whitespace-nowrap text-white md:hidden"
           >
             <span
               aria-hidden
@@ -260,7 +260,7 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
       )}
 
       {open && (
-        <div className="fixed inset-x-3 bottom-3 z-50 flex h-[75dvh] flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-2xl shadow-black/20 md:inset-x-auto md:bottom-4 md:left-4 md:h-[34rem] md:w-96">
+        <div className="fixed inset-x-3 bottom-3 z-50 flex h-[75dvh] flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground md:inset-x-auto md:bottom-4 md:left-4 md:h-[34rem] md:w-96">
           <div className="relative flex items-center gap-4 overflow-hidden bg-linear-to-r from-brand to-brand-glow px-5 py-4 text-white">
             <span
               aria-hidden
@@ -271,44 +271,44 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
             </div>
             <div className="relative flex-1">
               <p className="text-sm font-bold tracking-widest uppercase">{w.title}</p>
-              <p className="text-xs text-white/80">{w.subtitle}</p>
+              <p className="text-xs text-white">{w.subtitle}</p>
             </div>
             <button
               onClick={() => setOpen(false)}
               aria-label={w.close}
-              className="relative rounded-full p-1.5 text-white/90 hover:bg-white/15"
+              className="relative rounded-full p-1.5 text-white hover:bg-white hover:text-ink"
             >
               <X className="size-5" />
             </button>
           </div>
 
-          <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-5 text-[0.95rem] bg-brand-soft/45">
+          <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-5 text-[0.95rem] bg-white">
             {messages.map((m, i) => (
               <div key={i} className={cn("flex flex-col gap-2", m.role === "user" && "items-end")}>
                 <div
                   className={cn(
                     "max-w-[88%] rounded-2xl px-4 py-2.5",
-                    m.role === "user" ? "rounded-br-sm bg-brand-soft" : "rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5",
+                    m.role === "user" ? "rounded-br-sm bg-ink text-white" : "rounded-bl-sm bg-white ring-1 ring-black",
                   )}
                 >
                   {m.text}
                 </div>
                 {m.result && (
-                  <div className="flex w-fit items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  <div className="flex w-fit items-center gap-1.5 rounded-full border border-foreground px-3 py-1.5 text-xs font-medium text-foreground">
                     <CheckCircle2 className="size-3.5" /> {m.result}
                   </div>
                 )}
               </div>
             ))}
             {thinking && (
-              <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-3.5">
+              <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-3.5">
                 <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground" />
                 <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:150ms]" />
                 <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:300ms]" />
               </div>
             )}
             {pending && (
-              <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-2.5">
+              <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-2.5">
                 {pending.text.slice(0, chars)}
                 <span className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-blink bg-foreground" />
               </div>
@@ -319,7 +319,7 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
                   <button
                     key={item.question}
                     onClick={() => chooseChip(item)}
-                    className="animate-in fade-in slide-in-from-bottom-1 rounded-full bg-white px-3.5 py-1.5 text-sm text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-brand-soft"
+                    className="animate-in fade-in slide-in-from-bottom-1 rounded-full bg-white px-3.5 py-1.5 text-sm text-ink ring-1 ring-black transition hover:bg-ink hover:text-white"
                   >
                     {item.question}
                   </button>
@@ -353,9 +353,9 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
                 aria-label={w.mic}
                 className="relative flex size-11 shrink-0 items-center justify-center rounded-full border text-muted-foreground hover:text-foreground"
               >
-                {listening && <span className="absolute inset-0 animate-ring rounded-full bg-brand/30 motion-reduce:hidden" />}
+                {listening && <span className="absolute inset-0 animate-ring rounded-full border-2 border-brand motion-reduce:hidden" />}
             {micHint === "on" && !listening && (
-              <span className="absolute inset-0 animate-ring rounded-full bg-brand/40 motion-reduce:hidden" />
+              <span className="absolute inset-0 animate-ring rounded-full border-2 border-brand motion-reduce:hidden" />
             )}
                 <Mic className={cn("relative size-5", listening && "text-brand")} />
               </button>
@@ -364,7 +364,7 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
               type="submit"
               aria-label={w.send}
               disabled={busy || !input.trim()}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-40"
+              className="btn-shine flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:bg-white disabled:text-ink disabled:ring-1 disabled:ring-black"
             >
               <SendHorizontal className="size-5" />
             </button>

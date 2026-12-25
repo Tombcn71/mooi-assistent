@@ -23,7 +23,7 @@ async function Dashboard({ params }: { params: PageProps<"/[lang]/dashboard/[sec
 
 export default function DashboardPage({ params }: PageProps<"/[lang]/dashboard/[sector]">) {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-muted/40" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-background" />}>
       <Dashboard params={params} />
     </Suspense>
   );

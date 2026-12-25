@@ -9,7 +9,7 @@ export const en: Dict = {
   nav: {
     links: [
       { href: "#workflow", label: "What it does" },
-      { href: "#voice", label: "Voice" },
+      { href: "#how", label: "How it works" },
       { href: "#dashboard", label: "Dashboard" },
       { href: "#faq", label: "FAQ" },
     ],

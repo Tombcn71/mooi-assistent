@@ -200,7 +200,7 @@ export function DemoChat({
             key={q}
             onClick={() => openChat(q)}
             className={cn(
-              "animate-in fade-in slide-in-from-bottom-3 w-72 max-w-[80vw] rounded-2xl bg-white px-4 py-2.5 text-left text-[0.95rem] text-ink shadow-lg ring-1 ring-black/5 transition duration-500 [animation-fill-mode:backwards] hover:brightness-95",
+              "animate-in fade-in slide-in-from-bottom-3 w-72 max-w-[80vw] rounded-2xl bg-white px-4 py-2.5 text-left text-[0.95rem] text-ink ring-1 ring-black transition duration-500 [animation-fill-mode:backwards]",
               fresh && i === 0 && "[animation-delay:1200ms]",
               fresh && i === 1 && "[animation-delay:1400ms]",
               fresh && i === 2 && "[animation-delay:1600ms]",
@@ -215,7 +215,7 @@ export function DemoChat({
             onClick={() => setBubblesHidden(true)}
             aria-label={labels.close}
             className={cn(
-              "animate-in fade-in flex size-9 items-center justify-center rounded-full bg-white text-ink shadow-lg ring-1 ring-black/10 transition duration-500 [animation-fill-mode:backwards] hover:bg-(--demo-soft)",
+              "animate-in fade-in flex size-9 items-center justify-center rounded-full bg-white text-ink ring-1 ring-black transition duration-500 [animation-fill-mode:backwards] hover:bg-ink hover:text-white",
               fresh && "[animation-delay:1900ms]",
             )}
           >
@@ -231,7 +231,7 @@ export function DemoChat({
           <button
             onClick={() => openChat()}
             aria-label={labels.open}
-            className="flex size-16 items-center justify-center rounded-3xl bg-(--demo-brand) text-(--demo-on) shadow-xl shadow-black/25 transition hover:scale-105 md:size-20 md:animate-wiggle motion-reduce:animate-none"
+            className="flex size-16 items-center justify-center rounded-3xl bg-(--demo-brand) text-(--demo-on) transition hover:scale-105 md:size-20 md:animate-wiggle motion-reduce:animate-none"
           >
             <VoiceBars className="h-7 md:h-9" />
           </button>
@@ -249,7 +249,7 @@ export function DemoChat({
                   openChat(q);
                 }}
                 className={cn(
-                  "animate-in fade-in slide-in-from-bottom-8 w-[min(20rem,calc(100vw-2rem))] rounded-2xl bg-white px-4 py-3 text-left text-[0.95rem] text-ink shadow-lg ring-1 ring-black/5 duration-300 [animation-fill-mode:backwards] active:brightness-95",
+                  "animate-in fade-in slide-in-from-bottom-8 w-[min(20rem,calc(100vw-2rem))] rounded-2xl bg-white px-4 py-3 text-left text-[0.95rem] text-ink ring-1 ring-black duration-300 [animation-fill-mode:backwards]",
                   // the bubble closest to the pill rises first, the others follow straight up
                   quickReplies.length - 1 - i === 0 && "[animation-delay:0ms]",
                   quickReplies.length - 1 - i === 1 && "[animation-delay:70ms]",
@@ -263,7 +263,7 @@ export function DemoChat({
           <button
             onClick={() => (fresh ? setMobileBubbles((v) => !v) : openChat())}
             aria-label={labels.open}
-            className="animate-in fade-in zoom-in-75 relative flex items-center gap-2.5 overflow-hidden rounded-full bg-(--demo-brand) px-5 py-3.5 font-semibold whitespace-nowrap text-(--demo-on) shadow-xl shadow-black/25 duration-500 [animation-delay:1000ms] [animation-fill-mode:backwards]"
+            className="animate-in fade-in zoom-in-75 relative flex items-center gap-2.5 overflow-hidden rounded-full bg-(--demo-brand) px-5 py-3.5 font-semibold whitespace-nowrap text-(--demo-on) duration-500 [animation-delay:1000ms] [animation-fill-mode:backwards]"
           >
             <span
               aria-hidden
@@ -278,8 +278,8 @@ export function DemoChat({
   }
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 fixed inset-x-3 bottom-3 z-[70] flex h-[78dvh] max-h-[40rem] flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-2xl shadow-black/30 duration-300 md:inset-x-auto md:right-6 md:bottom-6 md:h-[36rem] md:w-[26rem]">
-      <div className="relative flex items-center gap-4 overflow-hidden bg-linear-to-r from-(--demo-brand) to-(--demo-light) px-5 py-4 text-(--demo-on)">
+    <div className="animate-in fade-in slide-in-from-bottom-4 fixed inset-x-3 bottom-3 z-[70] flex h-[78dvh] max-h-[40rem] flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground duration-300 md:inset-x-auto md:right-6 md:bottom-6 md:h-[36rem] md:w-[26rem]">
+      <div className="relative flex items-center gap-4 overflow-hidden bg-(--demo-brand) px-5 py-4 text-(--demo-on)">
         <span
           aria-hidden
           className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-shimmer bg-linear-to-r from-transparent via-white/25 to-transparent motion-reduce:hidden"
@@ -289,40 +289,40 @@ export function DemoChat({
         </div>
         <div className="relative min-w-0 flex-1">
           <p className="truncate text-lg leading-tight font-bold">{labels.ask}</p>
-          <p className="truncate text-xs opacity-80">
+          <p className="truncate text-xs">
             {labels.titlePrefix} · {name}
           </p>
         </div>
         <button
           onClick={() => setOpen(false)}
           aria-label={labels.close}
-          className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-white/20 transition hover:bg-white/35"
+          className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-transparent ring-1 ring-white transition hover:bg-white hover:text-ink"
         >
           <X className="size-5" />
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-5 text-[0.95rem] bg-(--demo-soft)/45">
+      <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-5 text-[0.95rem] bg-white">
         {messages.map((m, i) => (
           <div
             key={i}
             className={cn(
               "max-w-[88%] rounded-2xl px-4 py-2.5 whitespace-pre-line",
-              m.role === "user" ? "ml-auto rounded-br-sm bg-(--demo-soft)" : "rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5",
+              m.role === "user" ? "ml-auto rounded-br-sm bg-ink text-white" : "rounded-bl-sm bg-white ring-1 ring-black",
             )}
           >
             {m.text}
           </div>
         ))}
         {thinking && (
-          <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-3.5">
+          <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-3.5">
             <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground" />
             <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:150ms]" />
             <span className="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:300ms]" />
           </div>
         )}
         {pending !== null && (
-          <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white shadow-sm ring-1 ring-black/5 px-4 py-2.5 whitespace-pre-line">
+          <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-white ring-1 ring-black px-4 py-2.5 whitespace-pre-line">
             {pending.slice(0, chars)}
             <span className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-blink bg-foreground" />
           </div>
@@ -333,7 +333,7 @@ export function DemoChat({
               <button
                 key={c}
                 onClick={() => submit(c)}
-                className="animate-in fade-in slide-in-from-bottom-1 rounded-full bg-white px-3.5 py-1.5 text-sm text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-(--demo-soft)"
+                className="animate-in fade-in slide-in-from-bottom-1 rounded-full bg-white px-3.5 py-1.5 text-sm text-ink ring-1 ring-black transition hover:bg-ink hover:text-white"
               >
                 {c}
               </button>
@@ -346,7 +346,7 @@ export function DemoChat({
               <button
                 key={q}
                 onClick={() => chooseChip(q)}
-                className="animate-in fade-in slide-in-from-bottom-1 rounded-full bg-white px-3.5 py-1.5 text-sm text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-(--demo-soft)"
+                className="animate-in fade-in slide-in-from-bottom-1 rounded-full bg-white px-3.5 py-1.5 text-sm text-ink ring-1 ring-black transition hover:bg-ink hover:text-white"
               >
                 {q}
               </button>
@@ -384,11 +384,11 @@ export function DemoChat({
             type="button"
             onClick={toggleMic}
             aria-label={labels.mic}
-            className="relative flex size-12 shrink-0 items-center justify-center rounded-full border-2 md:size-14 border-(--demo-brand)/40 text-(--demo-brand) hover:bg-(--demo-soft)"
+            className="relative flex size-12 shrink-0 items-center justify-center rounded-full border-2 md:size-14 border-(--demo-brand) text-(--demo-brand) hover:bg-ink hover:text-white"
           >
-            {listening && <span className="absolute inset-0 animate-ring rounded-full bg-(--demo-brand)/30 motion-reduce:hidden" />}
+            {listening && <span className="absolute inset-0 animate-ring rounded-full border-2 border-(--demo-brand) motion-reduce:hidden" />}
             {micHint === "on" && !listening && (
-              <span className="absolute inset-0 animate-ring rounded-full bg-(--demo-brand)/40 motion-reduce:hidden" />
+              <span className="absolute inset-0 animate-ring rounded-full border-2 border-(--demo-brand) motion-reduce:hidden" />
             )}
             <Mic className="relative size-6" />
           </button>
@@ -397,7 +397,7 @@ export function DemoChat({
           type="submit"
           aria-label={labels.send}
           disabled={busy || !input.trim()}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-(--demo-brand) text-(--demo-on) disabled:opacity-40 md:size-12"
+          className="btn-shine flex size-11 shrink-0 items-center justify-center rounded-full bg-(--demo-brand) text-(--demo-on) disabled:bg-white disabled:text-ink disabled:ring-1 disabled:ring-black md:size-12"
         >
           <SendHorizontal className="size-5" />
         </button>

@@ -36,7 +36,7 @@ export function Pricing() {
               key={plan.name}
               className={cn(
                 "relative",
-                plan.popular && "border-brand shadow-xl shadow-brand/15 ring-2 ring-brand xl:-translate-y-3",
+                plan.popular && "border-brand ring-2 ring-brand xl:-translate-y-3",
               )}
             >
               {plan.popular && (

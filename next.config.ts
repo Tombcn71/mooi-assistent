@@ -21,7 +21,12 @@ const nextConfig: NextConfig = {
     return [{ source: "/d/:id", destination: "/es/d/:id" }];
   },
   async redirects() {
-    return [{ source: "/", destination: "/es", permanent: false }];
+    return [
+      { source: "/", destination: "/es", permanent: false },
+      // The Dutch version was removed; send old links to the Spanish site.
+      { source: "/nl", destination: "/es", permanent: true },
+      { source: "/nl/:path*", destination: "/es/:path*", permanent: true },
+    ];
   },
 };
 

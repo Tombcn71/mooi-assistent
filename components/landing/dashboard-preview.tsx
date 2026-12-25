@@ -35,11 +35,11 @@ export function DashboardPreview({ t }: { t: Dict }) {
         description={d.description}
       />
 
-      <div className="mt-14 overflow-hidden rounded-3xl border bg-muted/30 shadow-2xl shadow-brand/5">
+      <div className="mt-14 overflow-hidden rounded-3xl border bg-background">
         <div className="grid md:grid-cols-[14rem_1fr]">
-          <aside className="hidden border-r bg-background/60 p-5 md:block">
+          <aside className="hidden border-r bg-background p-5 md:block">
             <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-muted font-bold">Y</span>
+              <span className="flex size-10 items-center justify-center rounded-xl border font-bold">Y</span>
               <div>
                 <p className="text-sm font-semibold">Your brand</p>
                 <p className="text-xs text-muted-foreground">yourcompany.com</p>
@@ -54,7 +54,7 @@ export function DashboardPreview({ t }: { t: Dict }) {
                   key={label}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground",
-                    active && "bg-card font-medium text-foreground shadow-xs",
+                    active && "bg-card font-medium text-foreground",
                   )}
                 >
                   <Icon className="size-4" /> {label}
@@ -67,21 +67,21 @@ export function DashboardPreview({ t }: { t: Dict }) {
           <div className="space-y-5 p-5 sm:p-8">
             <div className="flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
-                <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-2xl font-bold text-brand">
+                <span className="flex size-14 items-center justify-center rounded-2xl bg-ink text-2xl font-bold text-white">
                   M
                 </span>
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{d.greeting}</p>
                   <p className="text-xl font-bold sm:text-2xl">{d.ready}</p>
                   <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium text-emerald-600 dark:text-emerald-400">
-                      <span className="size-1.5 rounded-full bg-emerald-500" /> {d.live}
+                    <span className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium text-foreground">
+                      <span className="size-1.5 rounded-full bg-foreground" /> {d.live}
                     </span>
                     {d.channelActive}
                   </p>
                 </div>
               </div>
-              <div role="tablist" className="flex w-fit rounded-full bg-muted p-1 text-xs font-medium uppercase">
+              <div role="tablist" className="flex w-fit rounded-full border p-1 text-xs font-medium uppercase">
                 {d.periods.map((label, k) => (
                   <button
                     key={label}
@@ -104,19 +104,19 @@ export function DashboardPreview({ t }: { t: Dict }) {
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{d.conversations}</p>
                 <p className="mt-3 text-4xl font-bold">{p.conversations}</p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                  <ArrowUp className="size-3 text-emerald-600" />
-                  <span className="font-semibold text-emerald-600">{p.convDelta}%</span> {d.vsPrevious}
+                  <ArrowUp className="size-3 text-foreground" />
+                  <span className="font-semibold text-foreground">{p.convDelta}%</span> {d.vsPrevious}
                 </p>
                 <svg viewBox="0 0 100 50" className="mt-3 h-10 w-full" preserveAspectRatio="none" aria-hidden>
-                  <polyline points={p.line} className="fill-none stroke-brand/60 stroke-2" vectorEffect="non-scaling-stroke" />
+                  <polyline points={p.line} className="fill-none stroke-brand stroke-2" vectorEffect="non-scaling-stroke" />
                 </svg>
               </div>
               <div className="rounded-2xl border bg-card p-5">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{d.goals}</p>
                 <p className="mt-3 text-4xl font-bold">{p.goals}</p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                  <ArrowUp className="size-3 text-emerald-600" />
-                  <span className="font-semibold text-emerald-600">{p.goalDelta}%</span> {d.vsPrevious}
+                  <ArrowUp className="size-3 text-foreground" />
+                  <span className="font-semibold text-foreground">{p.goalDelta}%</span> {d.vsPrevious}
                 </p>
                 <p className="mt-4 text-xs text-muted-foreground">{d.goalsHint}</p>
               </div>
@@ -136,15 +136,15 @@ export function DashboardPreview({ t }: { t: Dict }) {
                 <span className="rounded-lg border px-3 py-1.5 text-xs text-muted-foreground">{d.manage}</span>
               </div>
               <div className="flex items-center gap-4 border-t px-5 py-4">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-muted">
+                <span className="flex size-11 items-center justify-center rounded-xl border">
                   <Globe className="size-5" />
                 </span>
                 <div className="flex-1">
                   <p className="font-medium">{d.website}</p>
                   <p className="text-sm text-muted-foreground">{d.handling}</p>
                 </div>
-                <span className="hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold text-emerald-600 sm:flex dark:text-emerald-400">
-                  <span className="size-1.5 rounded-full bg-emerald-500" /> {d.active}
+                <span className="hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold text-foreground sm:flex">
+                  <span className="size-1.5 rounded-full bg-foreground" /> {d.active}
                 </span>
                 <div className="text-right">
                   <p className="text-xl font-bold">{p.conversations}</p>
@@ -155,7 +155,7 @@ export function DashboardPreview({ t }: { t: Dict }) {
                 {d.recent.map((r) => (
                   <li key={r.text} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
                     <span className="text-muted-foreground">&ldquo;{r.text}&rdquo;</span>
-                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="rounded-full border border-foreground px-2.5 py-1 text-xs font-medium text-foreground">
                       {r.result}
                     </span>
                   </li>
