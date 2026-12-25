@@ -16,7 +16,7 @@ export function Navbar({ t, lang, path = "" }: { t: Dict; lang: Locale; path?: s
           <span className="flex size-6 items-center justify-center rounded-md bg-brand-glow text-white sm:size-7 sm:rounded-lg">
             <AudioLines className="size-3.5 sm:size-4" />
           </span>
-          Voicechat
+          Mooi Assistent
         </Link>
         <nav className="hidden items-center gap-5 text-sm text-muted-foreground md:flex xl:gap-8">
           {before.map((l) => (

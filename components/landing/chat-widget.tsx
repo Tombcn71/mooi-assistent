@@ -90,10 +90,10 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
     bottomRef.current?.scrollIntoView({ block: "end" });
   }, [messages, thinking, chars, open]);
 
-  // Everything Voicechat's assistant may talk about, built from the page's own content.
+  // Everything Mooi Assistent's assistant may talk about, built from the page's own content.
   function knowledge() {
     const parts = [
-      `Voicechat: ${t.hero.titleA} ${t.hero.titleB}. ${t.hero.body}`,
+      `Mooi Assistent: ${t.hero.titleA} ${t.hero.titleB}. ${t.hero.body}`,
       `${t.workflow.title} ${t.workflow.tasks.join("; ")}.`,
       `${t.voice.title} ${t.voice.body} ${t.voice.points.map((p) => `${p.title}: ${p.text}`).join(" ")}`,
       `${t.how.title}: ${t.how.steps.map((s) => `${s.title} - ${s.description}`).join(" ")}`,
@@ -125,7 +125,7 @@ export function ChatWidget({ t, lang }: { t: Dict; lang: Locale }) {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            name: "Voicechat",
+            name: "Mooi Assistent",
             kind: "self",
             knowledge: knowledge(),
             messages: history.filter((m, i) => !(i === 0 && m.role === "assistant")).map((m) => ({ role: m.role, content: m.text })),

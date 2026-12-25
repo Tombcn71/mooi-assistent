@@ -1,6 +1,6 @@
 export const es = {
   meta: {
-    title: "Voicechat — asistente de IA para tu web con el que los clientes pueden hablar",
+    title: "Mooi Assistent — asistente de IA para tu web con el que los clientes pueden hablar",
     description:
       "Pon un asistente de IA inteligente en tu web. Tus clientes escriben o simplemente hablan — y él reserva citas, prepara presupuestos y envía los contactos a tu CRM.",
   },
@@ -26,9 +26,9 @@ export const es = {
   },
   widget: {
     title: "El asistente de IA inteligente",
-    subtitle: "de Voicechat · Pregúntame lo que quieras",
+    subtitle: "de Mooi Assistent · Pregúntame lo que quieras",
     greeting:
-      "¡Hola! Soy el asistente de Voicechat. ¿En qué te ayudo?",
+      "¡Hola! Soy el asistente de Mooi Assistent. ¿En qué te ayudo?",
     pill: "¿Necesitas ayuda?",
     placeholder: "Escribe o pulsa el micrófono…",
     listening: "Te escucho…",
@@ -167,12 +167,12 @@ export const es = {
   },
   footer: {
     tagline: "Asistente de IA para tu web con el que los clientes pueden hablar.",
-    rights: "© 2026 Voicechat. Todos los derechos reservados.",
+    rights: "© 2026 Mooi Assistent. Todos los derechos reservados.",
     links: ["Privacidad", "Condiciones", "Contacto"],
   },
   demo: {
     meta: {
-      title: "Prueba Voicechat con tu web — demo al instante",
+      title: "Prueba Mooi Assistent con tu web — demo al instante",
       description: "Pega la dirección de tu web y obtén al instante un asistente de IA que ya conoce tu negocio.",
     },
     badge: "Demo en vivo",
@@ -210,14 +210,14 @@ export const es = {
   },
   gestoria: {
     meta: {
-      title: "Voicechat para gestorías — atiende a tus clientes al instante, también de noche",
+      title: "Mooi Assistent para gestorías — atiende a tus clientes al instante, también de noche",
       description:
         "Un asistente de IA para tu gestoría: responde dudas sobre plazos y trámites, reserva citas y capta nuevos clientes las 24 horas.",
     },
     badge: "Gestorías",
     titleA: "Tus clientes reciben respuesta al instante.",
     titleB: "También a las 22:00.",
-    body: "Los clientes se informan por la tarde, por la noche y en fin de semana. Si no contestas, escriben a la siguiente gestoría. Con Voicechat respondes cada duda, reservas citas y captas contactos, día y noche.",
+    body: "Los clientes se informan por la tarde, por la noche y en fin de semana. Si no contestas, escriben a la siguiente gestoría. Con Mooi Assistent respondes cada duda, reservas citas y captas contactos, día y noche.",
     primary: "Prueba gratis 14 días",
     secondary: "Habla con el asistente",
     bullets: ["Sin tarjeta de crédito", "En marcha en 30 minutos", "Cancela cuando quieras"],
@@ -269,7 +269,7 @@ export const es = {
       ],
     },
     solution: {
-      title: "Así lo resuelve Voicechat",
+      title: "Así lo resuelve Mooi Assistent",
       items: [
         {
           title: "Capta clientes, día y noche",

@@ -49,7 +49,7 @@ async function notify(l: LeadInput): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_NOTIFY_EMAIL;
   if (!key || !to) return false;
-  const from = process.env.LEAD_FROM_EMAIL || "Voicechat <onboarding@resend.dev>";
+  const from = process.env.LEAD_FROM_EMAIL || "Mooi Assistent <onboarding@resend.dev>";
   const total = l.quote && l.quote.lines.length > 0 ? ` — ${euro(l.quote.totalCents)}` : "";
   const res = await new Resend(key).emails.send({
     from,
@@ -73,7 +73,7 @@ export async function saveLead(l: LeadInput): Promise<{ saved: boolean; mailed: 
     try {
       await ensureLeadsTable();
       await sql`
-        insert into voicechat_leads
+        insert into mooi_leads
           (company, name, phone, email, place, floor, preferred_day, description, items, total_cents, price_accepted, conversation)
         values
           (${l.company}, ${l.name}, ${l.phone}, ${l.email ?? null}, ${l.place ?? null}, ${l.floor ?? null},

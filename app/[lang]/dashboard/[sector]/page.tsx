@@ -6,7 +6,7 @@ import { DashboardApp } from "@/components/dashboard/dashboard-app";
 import { sectors } from "@/components/dashboard/sample-data";
 
 export const metadata: Metadata = {
-  title: "Dashboard (prototype) · Voicechat",
+  title: "Dashboard (prototype) · Mooi Assistent",
   robots: { index: false, follow: false },
 };
 

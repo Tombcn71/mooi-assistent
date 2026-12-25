@@ -2,7 +2,7 @@ import type { Dict } from "./es";
 
 export const nl: Dict = {
   meta: {
-    title: "Voicechat — een AI-assistent voor je website waar klanten tegen kunnen praten",
+    title: "Mooi Assistent — een AI-assistent voor je website waar klanten tegen kunnen praten",
     description:
       "Zet een slimme AI-assistent op je website. Klanten typen of praten gewoon — en hij boekt afspraken, maakt offertes en stuurt leads door naar je CRM.",
   },
@@ -28,8 +28,8 @@ export const nl: Dict = {
   },
   widget: {
     title: "De slimme AI-assistent",
-    subtitle: "van Voicechat · Vraag maar raak",
-    greeting: "Hoi! Ik ben de assistent van Voicechat. Waarmee kan ik helpen?",
+    subtitle: "van Mooi Assistent · Vraag maar raak",
+    greeting: "Hoi! Ik ben de assistent van Mooi Assistent. Waarmee kan ik helpen?",
     pill: "Hulp nodig?",
     placeholder: "Typ of tik op de microfoon…",
     listening: "Ik luister…",
@@ -168,12 +168,12 @@ export const nl: Dict = {
   },
   footer: {
     tagline: "AI-assistent voor je website, waar klanten tegen kunnen praten.",
-    rights: "© 2026 Voicechat. Alle rechten voorbehouden.",
+    rights: "© 2026 Mooi Assistent. Alle rechten voorbehouden.",
     links: ["Privacy", "Voorwaarden", "Contact"],
   },
   demo: {
     meta: {
-      title: "Probeer Voicechat met je website — direct een demo",
+      title: "Probeer Mooi Assistent met je website — direct een demo",
       description: "Plak het adres van je website en krijg meteen een AI-assistent die je bedrijf al kent.",
     },
     badge: "Live demo",
@@ -211,14 +211,14 @@ export const nl: Dict = {
   },
   gestoria: {
     meta: {
-      title: "Voicechat voor gestorías — beantwoord klanten direct, ook 's nachts",
+      title: "Mooi Assistent voor gestorías — beantwoord klanten direct, ook 's nachts",
       description:
         "Een AI-assistent voor je gestoría: hij beantwoordt vragen over termijnen en papierwerk, plant afspraken in en vangt nieuwe klanten op, de klok rond.",
     },
     badge: "Gestorías",
     titleA: "Je klanten krijgen direct antwoord.",
     titleB: "Ook om 22:00.",
-    body: "Klanten zoeken informatie 's avonds, 's nachts en in het weekend. Als je niet antwoordt, schrijven ze naar de volgende gestoría. Met Voicechat beantwoord je elke vraag, plan je afspraken in en vang je contacten op, dag en nacht.",
+    body: "Klanten zoeken informatie 's avonds, 's nachts en in het weekend. Als je niet antwoordt, schrijven ze naar de volgende gestoría. Met Mooi Assistent beantwoord je elke vraag, plan je afspraken in en vang je contacten op, dag en nacht.",
     primary: "14 dagen gratis proberen",
     secondary: "Praat met de assistent",
     bullets: ["Geen creditcard nodig", "Live in 30 minuten", "Altijd opzegbaar"],
@@ -269,7 +269,7 @@ export const nl: Dict = {
       ],
     },
     solution: {
-      title: "Zo lost Voicechat het op",
+      title: "Zo lost Mooi Assistent het op",
       items: [
         {
           title: "Klanten werven, dag en nacht",

@@ -81,7 +81,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
               <span className="flex size-8 items-center justify-center rounded-lg bg-brand text-white">
                 <VoiceBars className="h-4" />
               </span>
-              Voicechat
+              Mooi Assistent
             </Link>
             <div className="rounded-lg bg-muted/60 p-3 text-sm">
               <div className="font-medium">{name}</div>

@@ -27,7 +27,7 @@ export function Footer({ t, lang }: { t: Dict; lang: Locale }) {
             <span className="flex size-6 items-center justify-center rounded-md bg-brand-glow text-white">
               <AudioLines className="size-3" />
             </span>
-            Voicechat
+            Mooi Assistent
           </span>
           <p>{t.footer.tagline}</p>
         </div>

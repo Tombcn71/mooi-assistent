@@ -20,7 +20,7 @@ export function ensureLeadsTable(): Promise<void> {
   const sql = db();
   if (!sql) return Promise.resolve();
   return (ready ??= sql`
-    create table if not exists voicechat_leads (
+    create table if not exists mooi_leads (
       id uuid primary key default gen_random_uuid(),
       created_at timestamptz not null default now(),
       company text not null,

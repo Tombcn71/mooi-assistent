@@ -2,7 +2,7 @@ import type { Dict } from "./es";
 
 export const en: Dict = {
   meta: {
-    title: "Voicechat — an AI assistant for your website that customers can talk to",
+    title: "Mooi Assistent — an AI assistant for your website that customers can talk to",
     description:
       "Add a smart AI assistant to your website. Your customers type or simply speak — and it books appointments, drafts quotes and passes leads to your CRM.",
   },
@@ -28,9 +28,9 @@ export const en: Dict = {
   },
   widget: {
     title: "The smart AI assistant",
-    subtitle: "of Voicechat · Ask me anything",
+    subtitle: "of Mooi Assistent · Ask me anything",
     greeting:
-      "Hi! I'm the Voicechat assistant. How can I help?",
+      "Hi! I'm the Mooi Assistent assistant. How can I help?",
     pill: "Need help?",
     placeholder: "Type or tap the mic…",
     listening: "Listening…",
@@ -169,12 +169,12 @@ export const en: Dict = {
   },
   footer: {
     tagline: "AI assistant for your website, that customers can talk to.",
-    rights: "© 2026 Voicechat. All rights reserved.",
+    rights: "© 2026 Mooi Assistent. All rights reserved.",
     links: ["Privacy", "Terms", "Contact"],
   },
   demo: {
     meta: {
-      title: "Try Voicechat with your website — instant demo",
+      title: "Try Mooi Assistent with your website — instant demo",
       description: "Paste your website address and instantly get an AI assistant that already knows your business.",
     },
     badge: "Live demo",
@@ -212,14 +212,14 @@ export const en: Dict = {
   },
   gestoria: {
     meta: {
-      title: "Voicechat for gestorías — answer clients instantly, even at night",
+      title: "Mooi Assistent for gestorías — answer clients instantly, even at night",
       description:
         "An AI assistant for your gestoría: it answers questions about deadlines and paperwork, books appointments and wins new clients around the clock.",
     },
     badge: "Gestorías",
     titleA: "Your clients get an answer instantly.",
     titleB: "Even at 10 pm.",
-    body: "Clients look for information in the evening, at night and at weekends. If you don't answer, they write to the next gestoría. With Voicechat you answer every question, book appointments and capture contacts, day and night.",
+    body: "Clients look for information in the evening, at night and at weekends. If you don't answer, they write to the next gestoría. With Mooi Assistent you answer every question, book appointments and capture contacts, day and night.",
     primary: "Try free for 14 days",
     secondary: "Talk to the assistant",
     bullets: ["No credit card required", "Live in 30 minutes", "Cancel anytime"],
@@ -271,7 +271,7 @@ export const en: Dict = {
       ],
     },
     solution: {
-      title: "How Voicechat solves it",
+      title: "How Mooi Assistent solves it",
       items: [
         {
           title: "Win clients, day and night",
