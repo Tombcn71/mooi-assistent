@@ -43,6 +43,7 @@ const statusStyle: Record<LeadStatus, string> = {
   verloren: "bg-white text-ink line-through",
 };
 const statuses: LeadStatus[] = ["nieuw", "gebeld", "gewonnen", "verloren"];
+const colors = ["#15405c", "#0f766e", "#7c3aed", "#be123c", "#c2410c", "#334155"];
 const initials = (name: string) => name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
 type Page = "leads" | "chats" | "knowledge" | "options" | "look" | "alerts" | "plan";
@@ -54,6 +55,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
   const [on, setOn] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(data.skills.map((s) => [s.key, s.locked || data.defaultOn.includes(s.key)])),
   );
+  const [color, setColor] = useState(colors[0]);
   const [name, setName] = useState(data.company);
   const [emailTo, setEmailTo] = useState("info@voorbeeld.nl");
   const [whatsapp, setWhatsapp] = useState(false);
@@ -61,7 +63,7 @@ export function DashboardApp({ data }: { data: SectorData }) {
   const count = (s: LeadStatus) => leads.filter((l) => l.status === s).length;
   const open = leads.find((l) => l.id === openId) ?? leads[0];
   const setStatus = (id: number, status: LeadStatus) => setLeads((all) => all.map((l) => (l.id === id ? { ...l, status } : l)));
-  const tint = (el: HTMLElement | null) => el?.style.setProperty("--demo-brand", "#000000");
+  const tint = (el: HTMLElement | null) => el?.style.setProperty("--demo-brand", color);
 
   const nav: { group: string; items: { key: Page; label: string; icon: typeof Inbox }[] }[] = [
     { group: "Overzicht", items: [{ key: "leads", label: "Aanvragen", icon: Inbox }, { key: "chats", label: "Gesprekken", icon: MessageSquare }] },
@@ -321,6 +323,20 @@ export function DashboardApp({ data }: { data: SectorData }) {
                 <div className="space-y-2">
                   <Label htmlFor="company">Naam in de chat</Label>
                   <Input id="company" value={name} onChange={(e) => setName(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Kleur</Label>
+                  <div className="flex gap-2">
+                    {colors.map((c) => (
+                      <button
+                        key={c}
+                        aria-label={c}
+                        onClick={() => setColor(c)}
+                        ref={(el) => el?.style.setProperty("background-color", c)}
+                        className={cn("size-9 rounded-full ring-offset-2 transition", color === c && "ring-2 ring-ink")}
+                      />
+                    ))}
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <Label>Eerste bubbels</Label>

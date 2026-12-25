@@ -169,6 +169,30 @@
   --sidebar-ring: #ffffff;
 }
 
+/* The prospect demo keeps its original neutral palette: the assistant is shown in the
+   prospect's own brand colours (set at runtime in demo-stage.tsx), not in our black/white. */
+.demo-theme {
+  --ink: #0f2a3d;
+  --background: #faf7f2;
+  --foreground: #0f2a3d;
+  --card: #ffffff;
+  --card-foreground: #0f2a3d;
+  --popover: #ffffff;
+  --popover-foreground: #0f2a3d;
+  --primary: #15405c;
+  --primary-foreground: #faf7f2;
+  --secondary: #efe9dd;
+  --secondary-foreground: #0f2a3d;
+  --muted: #f2ede3;
+  --muted-foreground: #5c6b75;
+  --accent: #efe9dd;
+  --accent-foreground: #0f2a3d;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e3dccd;
+  --input: #e3dccd;
+  --ring: #15405c;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring;
