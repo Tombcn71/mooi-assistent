@@ -60,6 +60,7 @@
   --animate-shimmer: shimmer 4.5s ease-in-out infinite;
   --animate-shimmer-slow: shimmer 8s ease-in-out infinite;
   --animate-wiggle: wiggle 6s ease-in-out infinite;
+  --animate-draw: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
   @keyframes wave {
     0%, 100% { transform: scaleY(0.25); }
     50% { transform: scaleY(1); }
@@ -88,6 +89,10 @@
   @keyframes shimmer {
     0% { transform: translateX(-120%) skewX(-20deg); }
     45%, 100% { transform: translateX(420%) skewX(-20deg); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
   }
   @keyframes blink {
     to { visibility: hidden; }

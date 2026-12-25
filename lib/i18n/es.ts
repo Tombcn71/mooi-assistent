@@ -18,6 +18,8 @@ export const es = {
   hero: {
     titleA: "Atiende a más clientes,",
     titleB: "sin más personal",
+    /** Words in titleA that get the yellow marker underline. */
+    highlight: "más clientes",
     body: "Tu asistente de IA inteligente responde preguntas, reserva citas y prepara presupuestos — día y noche, en más de 30 idiomas.",
     primary: "Prueba gratis 14 días",
     secondary: "Mira lo que hace",

@@ -20,6 +20,7 @@ export const en: Dict = {
   hero: {
     titleA: "Help more customers,",
     titleB: "without extra staff",
+    highlight: "more customers",
     body: "Your smart AI assistant answers questions, books appointments and drafts quotes — day and night, in 30+ languages.",
     primary: "Try free for 14 days",
     secondary: "See what it does",
