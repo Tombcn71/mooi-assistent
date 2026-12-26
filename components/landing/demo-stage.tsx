@@ -14,7 +14,7 @@ function mix(hex: string, ratio: number) {
 }
 
 /** Colours of the prospect's brand, applied as CSS variables (set at runtime, so no inline style in the markup). */
-function themeVars(brand: string | null) {
+export function themeVars(brand: string | null) {
   const hex = brand && /^#[0-9a-f]{6}$/i.test(brand) ? brand : DEFAULT_BRAND;
   const n = parseInt(hex.slice(1), 16);
   const lum = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
@@ -25,6 +25,9 @@ function themeVars(brand: string | null) {
     "--demo-on": lum > 0.62 ? "#111827" : "#ffffff",
   };
 }
+
+// A question about costs never leads: information about the business comes first.
+const isAboutCost = (q: string) => /tarie|prijs|prijz|kost|precio|tarifa|price|pricing|cost|fees|rates|honorar/i.test(q);
 
 export function DemoStage({
   data,
@@ -44,7 +47,7 @@ export function DemoStage({
       ref={(el) => {
         if (el) for (const [k, v] of Object.entries(themeVars(data.brand))) el.style.setProperty(k, v);
       }}
-      className="demo-theme fixed inset-0 z-[60] overflow-hidden bg-white text-white"
+      className="fixed inset-0 z-[60] overflow-hidden bg-white text-white"
     >
       {data.screenshot ? (
         <>
@@ -101,8 +104,9 @@ export function DemoStage({
       <DemoChat
         key={site.url}
         name={site.name}
+        assistantName={data.assistantName}
         greeting={data.greeting}
-        quickReplies={data.quickReplies}
+        quickReplies={[...data.quickReplies].sort((a, b) => Number(isAboutCost(a)) - Number(isAboutCost(b)))}
         knowledge={data.knowledge}
         lang={lang}
         labels={d.chat}

@@ -20,7 +20,7 @@ export function ensureLeadsTable(): Promise<void> {
   const sql = db();
   if (!sql) return Promise.resolve();
   return (ready ??= sql`
-    create table if not exists mooi_leads (
+    create table if not exists klerk_leads (
       id uuid primary key default gen_random_uuid(),
       created_at timestamptz not null default now(),
       company text not null,
@@ -38,5 +38,10 @@ export function ensureLeadsTable(): Promise<void> {
       conversation jsonb not null default '[]',
       notified boolean not null default false
     )
-  `.then(() => undefined));
+  `
+    .then(() => sql`alter table klerk_leads add column if not exists user_id text`)
+    .then(() => sql`alter table klerk_leads add column if not exists appointment_start timestamptz`)
+    .then(() => sql`alter table klerk_leads add column if not exists in_calendar boolean not null default false`)
+    .then(() => sql`create index if not exists klerk_leads_user_idx on klerk_leads (user_id, created_at desc)`)
+    .then(() => undefined));
 }

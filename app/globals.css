@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-dm), var(--font-inter);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -60,7 +60,6 @@
   --animate-shimmer: shimmer 4.5s ease-in-out infinite;
   --animate-shimmer-slow: shimmer 8s ease-in-out infinite;
   --animate-wiggle: wiggle 6s ease-in-out infinite;
-  --animate-draw: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
   @keyframes wave {
     0%, 100% { transform: scaleY(0.25); }
     50% { transform: scaleY(1); }
@@ -74,8 +73,7 @@
     50% { transform: translateY(-10px); }
   }
   @keyframes ring {
-    0% { transform: scale(1); opacity: 1; }
-    99% { transform: scale(2.2); opacity: 1; }
+    0% { transform: scale(1); opacity: 0.5; }
     100% { transform: scale(2.2); opacity: 0; }
   }
   @keyframes wiggle {
@@ -90,117 +88,89 @@
     0% { transform: translateX(-120%) skewX(-20deg); }
     45%, 100% { transform: translateX(420%) skewX(-20deg); }
   }
-  @keyframes draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
   @keyframes blink {
     to { visibility: hidden; }
   }
 }
 
 :root {
-  --brand: #000000;
-  --brand-soft: #ffffff;
-  --coral: #000000;
-  --blush: #ffffff;
-  --brand-glow: #000000;
-  --ink: #000000;
-  --background: #ffffff;
-  --foreground: #000000;
+  --brand: #00796b;
+  --brand-soft: #e4f2ef;
+  --coral: #d96b43;
+  --blush: oklch(0.955 0.032 165);
+  --brand-glow: #1a9a89;
+  --ink: #0a1a24;
+  --background: #fbf8f1;
+  --foreground: oklch(0.215 0.035 157);
   --card: #ffffff;
-  --card-foreground: #000000;
+  --card-foreground: oklch(0.215 0.035 157);
   --popover: #ffffff;
-  --popover-foreground: #000000;
-  --primary: #000000;
+  --popover-foreground: oklch(0.215 0.035 157);
+  --primary: #00796b;
   --primary-foreground: #ffffff;
-  --secondary: #ffffff;
-  --secondary-foreground: #000000;
-  --muted: #ffffff;
-  --muted-foreground: #000000;
-  --accent: #000000;
-  --accent-foreground: #ffffff;
-  --destructive: #000000;
-  --border: #000000;
-  --input: #000000;
-  --ring: #000000;
-  --chart-1: #000000;
-  --chart-2: #000000;
-  --chart-3: #000000;
-  --chart-4: #000000;
-  --chart-5: #000000;
+  --secondary: oklch(0.955 0.032 165);
+  --secondary-foreground: oklch(0.215 0.035 157);
+  --muted: oklch(0.972 0.018 165);
+  --muted-foreground: oklch(0.425 0.03 160);
+  --accent: #e4f2ef;
+  --accent-foreground: #0a5c55;
+  --destructive: oklch(0.59 0.2 27);
+  --border: oklch(0.865 0.026 165);
+  --input: oklch(0.865 0.026 165);
+  --ring: #00796b;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #000000;
-  --sidebar-primary: #000000;
+  --sidebar-foreground: oklch(0.215 0.035 157);
+  --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #000000;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #000000;
-  --sidebar-ring: #000000;
+  --sidebar-accent: var(--brand-soft);
+  --sidebar-accent-foreground: var(--brand);
+  --sidebar-border: oklch(0.865 0.026 165);
+  --sidebar-ring: oklch(0.405 0.083 163);
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #000000;
-  --card-foreground: #ffffff;
-  --popover: #000000;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: #000000;
-  --secondary-foreground: #ffffff;
-  --muted: #000000;
-  --muted-foreground: #ffffff;
-  --accent: #ffffff;
-  --accent-foreground: #000000;
-  --destructive: #ffffff;
-  --border: #ffffff;
-  --input: #ffffff;
-  --ring: #ffffff;
-  --chart-1: #ffffff;
-  --chart-2: #ffffff;
-  --chart-3: #ffffff;
-  --chart-4: #ffffff;
-  --chart-5: #ffffff;
-  --sidebar: #000000;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #000000;
-  --sidebar-border: #ffffff;
-  --sidebar-ring: #ffffff;
-}
-
-/* The prospect demo keeps its original neutral palette: the assistant is shown in the
-   prospect's own brand colours (set at runtime in demo-stage.tsx), not in our black/white. */
-.demo-theme {
-  --ink: #0f2a3d;
-  --background: #faf7f2;
-  --foreground: #0f2a3d;
-  --card: #ffffff;
-  --card-foreground: #0f2a3d;
-  --popover: #ffffff;
-  --popover-foreground: #0f2a3d;
-  --primary: #15405c;
-  --primary-foreground: #faf7f2;
-  --secondary: #efe9dd;
-  --secondary-foreground: #0f2a3d;
-  --muted: #f2ede3;
-  --muted-foreground: #5c6b75;
-  --accent: #efe9dd;
-  --accent-foreground: #0f2a3d;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #e3dccd;
-  --input: #e3dccd;
-  --ring: #15405c;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.72 0.1 168);
+  --primary-foreground: oklch(0.2 0.04 175);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring;
+    @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
@@ -208,34 +178,4 @@
   html {
     @apply font-sans scroll-smooth;
   }
-}
-
-/* Light sweep across black buttons (same motion as the shimmer on the chat header). */
-@keyframes btn-shine {
-  0% { transform: translateX(-120%) skewX(-20deg); }
-  45%, 100% { transform: translateX(420%) skewX(-20deg); }
-}
-
-/* In the components layer so utilities like `fixed` still win over `position: relative`. */
-@layer components {
-  .btn-shine {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .btn-shine::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    z-index: -1;
-    width: 33%;
-    pointer-events: none;
-    background: linear-gradient(to right, transparent, var(--shine, rgb(255 255 255 / 0.45)), transparent);
-    animation: btn-shine 4.5s ease-in-out infinite;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-shine::after { display: none; }
 }

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/i18n";
-import { Navbar } from "@/components/landing/navbar";
+import { PageFooter, PageHeader } from "@/components/home/page-shell";
 import { DemoApp } from "@/components/landing/demo-app";
-import { Footer } from "@/components/landing/cta-footer";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/demo">): Promise<Metadata> {
   const { lang } = await params;
@@ -18,11 +17,11 @@ export default async function DemoPage({ params }: PageProps<"/[lang]/demo">) {
 
   return (
     <>
-      <Navbar t={t} lang={lang} path="/demo" />
+      <PageHeader lang={lang} />
       <main className="flex-1">
         <DemoApp t={t} lang={lang} />
       </main>
-      <Footer t={t} lang={lang} />
+      <PageFooter lang={lang} />
     </>
   );
 }

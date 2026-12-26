@@ -18,14 +18,30 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Short share links: /d/abc123 -> the demo page (language comes from the stored demo)
-    return [{ source: "/d/:id", destination: "/es/d/:id" }];
+    return [
+      { source: "/d/:id", destination: "/nl/d/:id" },
+    ];
   },
   async redirects() {
+    const sectors = ["administratiekantoren", "adviesbureaus", "opleidingsinstituten", "installatiebedrijven"];
+    const old: Record<string, string> = {
+      gestorias: "administratiekantoren",
+      inmobiliarias: "adviesbureaus",
+      formacion: "opleidingsinstituten",
+      instaladores: "installatiebedrijven",
+      makelaars: "adviesbureaus",
+      installateurs: "installatiebedrijven",
+      ...Object.fromEntries(sectors.map((s) => [s, s])),
+    };
     return [
-      { source: "/", destination: "/es", permanent: false },
-      // The Dutch version was removed; send old links to the Spanish site.
-      { source: "/nl", destination: "/es", permanent: true },
-      { source: "/nl/:path*", destination: "/es/:path*", permanent: true },
+      // Old page addresses keep working (/sectores/ and /sectoren/ both go to the design's page names).
+      ...["sectores", "sectoren"].flatMap((dir) =>
+        Object.entries(old).map(([from, to]) => ({
+          source: `/:lang/${dir}/${from}`,
+          destination: `/:lang/${to}`,
+          permanent: true,
+        })),
+      ),
     ];
   },
 };

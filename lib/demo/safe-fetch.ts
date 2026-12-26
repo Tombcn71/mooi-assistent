@@ -76,7 +76,11 @@ async function readCapped(res: Response): Promise<string> {
 }
 
 /** Fetch a public HTML page. Blocks private/loopback addresses on every redirect hop. */
-export async function safeFetchHtml(start: URL, timeoutMs = 8000): Promise<{ url: URL; html: string }> {
+export async function safeFetchHtml(
+  start: URL,
+  timeoutMs = 8000,
+  opts: { xml?: boolean } = {},
+): Promise<{ url: URL; html: string }> {
   let current = start;
   for (let hop = 0; hop < 5; hop++) {
     await assertPublicUrl(current);
@@ -86,7 +90,7 @@ export async function safeFetchHtml(start: URL, timeoutMs = 8000): Promise<{ url
       headers: {
         "user-agent": USER_AGENT,
         accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-        "accept-language": "es-ES,es;q=0.9,en;q=0.8",
+        "accept-language": "es-ES,es;q=0.9,en;q=0.8,nl;q=0.7",
         "upgrade-insecure-requests": "1",
         "sec-fetch-dest": "document",
         "sec-fetch-mode": "navigate",
@@ -100,7 +104,8 @@ export async function safeFetchHtml(start: URL, timeoutMs = 8000): Promise<{ url
       continue;
     }
     if (!res.ok) throw new FetchError(`status ${res.status}`);
-    if (!(res.headers.get("content-type") ?? "").includes("html")) throw new FetchError("not html");
+    const type = res.headers.get("content-type") ?? "";
+    if (!type.includes("html") && !(opts.xml && /xml|text\/plain/.test(type))) throw new FetchError("not html");
     return { url: current, html: await readCapped(res) };
   }
   throw new FetchError("too many redirects");

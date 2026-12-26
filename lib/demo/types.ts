@@ -6,6 +6,8 @@ export type DemoData = {
   knowledge: string;
   greeting: string;
   quickReplies: string[];
+  /** Name of the assistant; empty or missing means "Klerk". */
+  assistantName?: string;
 };
 
 export type StoredDemo = DemoData & { id: string; lang: string; createdAt: string };

@@ -25,7 +25,7 @@ export function Waveform({ className }: { className?: string }) {
         <span
           key={i}
           className={cn(
-            "w-1 origin-center animate-wave rounded-full bg-foreground motion-reduce:animate-none",
+            "w-1 origin-center animate-wave rounded-full bg-foreground/40 motion-reduce:animate-none",
             bar,
           )}
         />

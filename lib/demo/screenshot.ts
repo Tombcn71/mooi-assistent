@@ -161,38 +161,110 @@ async function launchBrowser(): Promise<Browser> {
   return chromium.launch({ channel: "chrome", headless: true });
 }
 
-export async function captureFold(url: URL, log: (s: string) => void = () => {}): Promise<Fold | null> {
-  let browser: Browser;
+/** Start the browser used for everything (screenshots and reading pages). Null when none is available. */
+export async function openBrowser(log: (s: string) => void = () => {}): Promise<Browser | null> {
   const t0 = Date.now();
   try {
-    browser = await launchBrowser();
+    const browser = await launchBrowser();
     log(`browser launched ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    return browser;
   } catch (e) {
-    // No browser available: the demo falls back to the version without a screenshot.
+    // No browser available: the demo falls back to plain requests and no screenshot.
     console.error("browser launch failed", e instanceof Error ? e.message : e);
     return null;
   }
+}
+
+export async function captureFoldIn(browser: Browser, url: URL, log: (s: string) => void = () => {}): Promise<Fold | null> {
+  // On a small serverless function, one page at a time keeps memory in check.
+  let desktop: Shot | null;
+  let mobile: Shot | null;
+  if (process.env.VERCEL) {
+    const started = Date.now();
+    desktop = await shoot(browser, url, false, log);
+    // Only skip the phone shot if the desktop one took very long, so there is time left for the rest.
+    mobile = Date.now() - started > 60000 ? null : await shoot(browser, url, true, log);
+  } else {
+    [desktop, mobile] = await Promise.all([shoot(browser, url, false), shoot(browser, url, true)]);
+  }
+  const main = desktop ?? mobile;
+  if (!main) return null;
+  return {
+    image: desktop?.image ?? main.image,
+    mobile: mobile?.image ?? null,
+    brand: desktop?.brand ?? mobile?.brand ?? null,
+    html: main.html,
+    finalUrl: main.finalUrl,
+  };
+}
+
+export async function captureFold(url: URL, log: (s: string) => void = () => {}): Promise<Fold | null> {
+  const browser = await openBrowser(log);
+  if (!browser) return null;
   try {
-    // On a small serverless function, one page at a time keeps memory in check.
-    let desktop: Shot | null;
-    let mobile: Shot | null;
-    if (process.env.VERCEL) {
-      const started = Date.now();
-      desktop = await shoot(browser, url, false, log);
-      // Only skip the phone shot if the desktop one took very long, so there is time left for the rest.
-      mobile = Date.now() - started > 60000 ? null : await shoot(browser, url, true, log);
-    } else {
-      [desktop, mobile] = await Promise.all([shoot(browser, url, false), shoot(browser, url, true)]);
-    }
-    const main = desktop ?? mobile;
-    if (!main) return null;
-    return {
-      image: desktop?.image ?? main.image,
-      mobile: mobile?.image ?? null,
-      brand: desktop?.brand ?? mobile?.brand ?? null,
-      html: main.html,
-      finalUrl: main.finalUrl,
+    return await captureFoldIn(browser, url, log);
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+/**
+ * Read pages the way a visitor does: in the real browser (JavaScript runs, bot protection and cookie walls
+ * do not stop it). This is the main way the demo reads a site. Pages that do not exist (404) or fail are
+ * simply missing from the result.
+ */
+export async function renderPagesIn(browser: Browser, urls: URL[], log: (s: string) => void = () => {}): Promise<Map<string, { url: URL; html: string }>> {
+  const out = new Map<string, { url: URL; html: string }>();
+  if (urls.length === 0) return out;
+  const t0 = Date.now();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "es-ES", serviceWorkers: "block" });
+  try {
+    const checked = new Map<string, Promise<boolean>>();
+    await context.route("**/*", async (route) => {
+      const request = route.request();
+      const target = new URL(request.url());
+      if (target.protocol === "data:" || target.protocol === "blob:") return route.continue();
+      // Only the text matters here: skip images, fonts and media.
+      if (["image", "media", "font"].includes(request.resourceType())) return route.abort();
+      let ok = checked.get(target.hostname);
+      if (!ok) {
+        ok = assertPublicUrl(target).then(
+          () => true,
+          () => false,
+        );
+        checked.set(target.hostname, ok);
+      }
+      return (await ok) ? route.continue() : route.abort();
+    });
+    const queue = [...urls];
+    const worker = async () => {
+      for (let u = queue.shift(); u; u = queue.shift()) {
+        const page = await context.newPage();
+        try {
+          const response = await page.goto(u.toString(), { waitUntil: "domcontentloaded", timeout: 12000 });
+          if (response && response.status() >= 400) continue; // page does not exist (or is refused)
+          await page.waitForLoadState("networkidle", { timeout: 2500 }).catch(() => {});
+          out.set(u.toString(), { url: new URL(page.url()), html: (await page.content()).slice(0, 1_500_000) });
+        } catch {
+          // this page could not be read
+        } finally {
+          await page.close().catch(() => {});
+        }
+      }
     };
+    await Promise.all(Array.from({ length: Math.min(3, urls.length) }, worker));
+    log(`browser pages ${out.size}/${urls.length} ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  } finally {
+    await context.close().catch(() => {});
+  }
+  return out;
+}
+
+export async function fetchPagesWithBrowser(urls: URL[], log: (s: string) => void = () => {}) {
+  const browser = await openBrowser(log);
+  if (!browser) return new Map<string, { url: URL; html: string }>();
+  try {
+    return await renderPagesIn(browser, urls, log);
   } finally {
     await browser.close().catch(() => {});
   }

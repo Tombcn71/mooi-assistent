@@ -1,13 +1,14 @@
+import { euro, plans, trialDays } from "../pricing";
+
 export const es = {
   meta: {
-    title: "Mooi Assistent — asistente de IA para tu web con el que los clientes pueden hablar",
+    title: "Klerk IA — un asistente de IA para tu web con el que tus clientes pueden hablar",
     description:
-      "Pon un asistente de IA inteligente en tu web. Tus clientes escriben o simplemente hablan — y él reserva citas, prepara presupuestos y envía los contactos a tu CRM.",
+      "Pon un asistente de IA inteligente en tu web. Tus clientes escriben o simplemente hablan — y él reserva citas, prepara presupuestos y te pasa los contactos.",
   },
   nav: {
     links: [
-      { href: "#workflow", label: "Qué hace" },
-      { href: "#how", label: "Cómo funciona" },
+      { href: "#workflow", label: "Funciones" },
       { href: "#dashboard", label: "Panel" },
       { href: "#faq", label: "Preguntas" },
     ],
@@ -18,8 +19,6 @@ export const es = {
   hero: {
     titleA: "Atiende a más clientes,",
     titleB: "sin más personal",
-    /** Words in titleA that get the yellow marker underline. */
-    highlight: "más clientes",
     body: "Tu asistente de IA inteligente responde preguntas, reserva citas y prepara presupuestos — día y noche, en más de 30 idiomas.",
     primary: "Prueba gratis 14 días",
     secondary: "Mira lo que hace",
@@ -28,10 +27,10 @@ export const es = {
   },
   widget: {
     title: "El asistente de IA inteligente",
-    subtitle: "de Mooi Assistent · Pregúntame lo que quieras",
-    greeting:
-      "¡Hola! Soy el asistente de Mooi Assistent. ¿En qué te ayudo?",
-    pill: "¿Necesitas ayuda?",
+    subtitle: "Responde al instante, reserva citas, capta nuevos clientes",
+    greeting: "¡Hola! Soy el asistente de Klerk IA. ¿En qué te puedo ayudar?",
+    pill: "Pregúntale a Klerk",
+    other: "Otra cosa…",
     placeholder: "Escribe o pulsa el micrófono…",
     listening: "Te escucho…",
     close: "Cerrar",
@@ -39,27 +38,33 @@ export const es = {
     send: "Enviar",
     mic: "Habla con el chat",
     fallback:
-      "Esto es una demo, así que aquí respondo con ejemplos fijos. En tu web, el asistente responde a todo lo que aparezca en ella. ¿Quieres una demo con tu propia información?",
+      "En tu web, Klerk responde a todo lo que aparece en ella. Escribe arriba la dirección de tu web y compruébalo tú mismo.",
     items: [
       {
-        question: "¿Qué puede hacer mi cliente?",
-        answer: "Tu cliente puede pedir presupuestos, reservar citas, consultar información y hacer pedidos — todo en el chat, escribiendo o hablando.",
+        question: "¿Qué hace Klerk por mi negocio?",
+        answer:
+          "Klerk responde a las preguntas de tus visitantes, reserva citas y recoge solicitudes, también por la noche. ¿Para qué tipo de negocio buscas un asistente?",
         result: "Pregunta respondida",
+        choices: ["Gestoría", "Consultoría", "Centro de formación", "Empresa instaladora"],
       },
       {
-        question: "¿Pedir presupuesto?",
-        answer: "¡Sí! Pregunto lo que necesita, calculo el precio y envío el presupuesto a tu cliente al momento.",
-        result: "Presupuesto creado",
+        question: "¿Cómo funciona?",
+        answer:
+          "Nos das la dirección de tu web, Klerk la lee y enseguida está en tu página. ¿Te enseño cómo queda?",
+        result: "Explicación dada",
+        choices: ["Míralo en tu web", "¿Cuánto cuesta?", "¿Qué idiomas habla?"],
       },
       {
-        question: "¿Reservar una cita?",
-        answer: "También. Miro tu agenda, propongo un hueco libre y lo reservo al instante.",
-        result: "Cita reservada",
+        question: "¿Puedo probarlo primero?",
+        answer: "Claro, gratis y sin cuenta. ¿Quieres escribir ya la dirección de tu web?",
+        result: "Demo lista para probar",
+        choices: ["Míralo en tu web", "¿Cómo funciona?", "¿Cuánto cuesta?"],
       },
       {
-        question: "Pedir una demo",
-        answer: "¡Claro! Dame tu web y preparo una demo con tu propia información. ¿Cuál es tu correo electrónico?",
-        result: "Demo solicitada",
+        question: "¿Cuánto cuesta?",
+        answer: `${plans[0]!.name} ${euro(plans[0]!.monthly)}, ${plans[1]!.name} ${euro(plans[1]!.monthly)} al mes, IVA no incluido. ${trialDays} días gratis. ¿Quieres saber qué incluye?`,
+        result: "Planes explicados",
+        choices: [`¿Qué incluye ${plans[1]!.name}?`, "¿Puedo pagar al año?", "Míralo en tu web"],
       },
     ],
   },
@@ -72,7 +77,7 @@ export const es = {
       "Preparar y enviar presupuestos",
       "Responder “¿dónde está mi pedido?”",
       "Aceptar reservas",
-      "Enviar contactos a tu CRM",
+      "Pasar contactos a tu CRM",
     ],
     cardLabel: "Flujo de trabajo",
     cardTitle: "Poner una cita en la agenda",
@@ -88,8 +93,8 @@ export const es = {
   },
   voice: {
     eyebrow: "Voz",
-    title: "Los clientes pueden hablar con tu chat.",
-    body: "Activa la voz y los visitantes hablan directamente en la ventana del chat — sin app y sin aparatos extra. Más fácil que escribir, y igual de listo.",
+    title: "Tus clientes pueden hablar con tu chat.",
+    body: "Activa la voz y los visitantes hablan directamente en la ventana del chat — sin app y sin aparatos extra. Más fácil que escribir, e igual de listo.",
     points: [
       { title: "Menos barreras", text: "Hablar es más fácil que escribir — sobre todo en el móvil." },
       { title: "Respuesta inmediata", text: "Una conversación natural con tiempos de respuesta de menos de un segundo." },
@@ -121,7 +126,7 @@ export const es = {
     active: "ACTIVO",
     conversationsLower: "conversaciones",
     recent: [
-      { text: "¿Puedo mover mi cita al viernes?", result: "Cita movida" },
+      { text: "¿Puedo pasar mi cita al viernes?", result: "Cita cambiada" },
       { text: "Quiero un presupuesto para 12 ventanas", result: "Presupuesto creado" },
       { text: "¿Dónde está mi pedido 20417?", result: "Estado del pedido consultado" },
     ],
@@ -141,21 +146,21 @@ export const es = {
     items: [
       {
         q: "¿Cómo funciona la función de voz?",
-        a: "Tu widget de chat tiene un botón de micrófono. Los visitantes lo pulsan, hablan con naturalidad y el asistente responde en voz alta mientras muestra también el texto. Funciona en cualquier navegador moderno — sin instalar nada.",
+        a: "Tu widget de chat tiene un botón de micrófono. Los visitantes lo pulsan, hablan con naturalidad y el asistente responde en voz alta mientras también muestra el texto. Funciona en cualquier navegador moderno — sin instalar nada.",
       },
       {
         q: "¿De verdad puede preparar presupuestos?",
-        a: "Sí. Con un asistente a medida tú defines los productos, las reglas de precio y la plantilla del presupuesto. El asistente hace las preguntas adecuadas, calcula el precio y envía un presupuesto listo para aprobar por correo o a tu CRM.",
+        a: "Sí. Con tu propio asistente tú decides los productos, las reglas de precio y la plantilla del presupuesto. El asistente hace las preguntas adecuadas, calcula el precio y envía un presupuesto listo para aceptar por correo o a tu CRM.",
       },
       {
         q: "¿Qué idiomas admite?",
-        a: "Más de 30 idiomas, entre ellos español, inglés, neerlandés, alemán, francés y polaco. El asistente detecta el idioma del visitante y responde en él.",
+        a: "Más de 30 idiomas, entre ellos español, inglés, catalán, francés, alemán y portugués. El asistente detecta el idioma del visitante y responde en ese mismo idioma.",
       },
       {
         q: "¿Qué pasa si el asistente no sabe la respuesta?",
         a: "Lo dice con honestidad y puede pasar la conversación a una persona: pide los datos de contacto o avisa a tu equipo por correo o Slack.",
       },
-      { q: "¿Hay prueba gratuita?", a: "Cada plan de pago empieza con 14 días de prueba gratis. Sin tarjeta de crédito." },
+      { q: "¿Hay prueba gratuita?", a: "Cada plan de pago empieza con 14 días de prueba gratis. Cancela cuando quieras." },
       {
         q: "¿Dónde se guardan mis datos?",
         a: "En servidores de la UE. Tu contenido solo se usa para responder preguntas de tus propios asistentes y nunca para entrenar modelos públicos.",
@@ -164,22 +169,22 @@ export const es = {
   },
   cta: {
     title: "Deja que tu asistente de IA inteligente se encargue del trabajo rutinario",
-    body: "Pon en marcha tu primer asistente en minutos. 14 días gratis, sin tarjeta de crédito.",
+    body: "Pon en marcha tu primer asistente en minutos. 14 días gratis. Cancela cuando quieras.",
     button: "Empieza la prueba gratis",
   },
   footer: {
-    tagline: "Asistente de IA para tu web con el que los clientes pueden hablar.",
-    rights: "© 2026 Mooi Assistent. Todos los derechos reservados.",
+    tagline: "Asistente de IA para tu web con el que tus clientes pueden hablar.",
+    rights: "© 2026 Klerk IA. Todos los derechos reservados.",
     links: ["Privacidad", "Condiciones", "Contacto"],
   },
   demo: {
     meta: {
-      title: "Prueba Mooi Assistent con tu web — demo al instante",
+      title: "Prueba Klerk IA con tu web — demo al instante",
       description: "Pega la dirección de tu web y obtén al instante un asistente de IA que ya conoce tu negocio.",
     },
     badge: "Demo en vivo",
-    title: "Mira cómo sería con tu web",
-    subtitle: "Pega la dirección de tu página y en segundos tendrás un asistente que ya conoce tu negocio.",
+    title: "Mira cómo queda en tu web",
+    subtitle: "Pega la dirección de tu web y en segundos tendrás un asistente que ya conoce tu negocio.",
     placeholder: "tuweb.es",
     button: "Crear mi demo",
     hint: "Solo leemos la información pública de tu web.",
@@ -191,8 +196,9 @@ export const es = {
       server: "Algo ha ido mal al preparar la demo. Inténtalo otra vez.",
     },
     chat: {
-      pill: "¿Necesitas ayuda?",
-      pillPrice: "¿Quieres un precio ya?",
+      pill: "Pregúntale a {name}",
+      other: "Otra cosa…",
+      pillPrice: "Pregúntale a Klerk",
       titlePrefix: "Asistente inteligente",
       subtitle: "Demo · Pregúntame lo que quieras",
       ask: "Pregúntame lo que quieras…",
@@ -200,7 +206,7 @@ export const es = {
       listening: "Te escucho…",
       send: "Enviar",
       mic: "Habla con el chat",
-      micTip: "Pulsa el micrófono y cuéntamelo con tu voz.",
+      micTip: "Pulsa el micrófono y cuéntamelo sin más.",
       close: "Cerrar",
       open: "Abrir chat",
       error: "Ahora mismo no puedo responder. Inténtalo de nuevo en un momento.",
@@ -208,48 +214,47 @@ export const es = {
   },
   sectors: {
     label: "Sectores",
-    items: [{ slug: "gestorias", name: "Gestorías", description: "Para asesorías y gestorías administrativas" }],
+    items: [{ slug: "gestorias", name: "Gestorías", description: "Para gestorías y asesorías administrativas" }],
   },
   gestoria: {
     meta: {
-      title: "Mooi Assistent para gestorías — atiende a tus clientes al instante, también de noche",
+      title: "Klerk IA para gestorías — responde a tus clientes al instante, en su propio idioma",
       description:
-        "Un asistente de IA para tu gestoría: responde dudas sobre plazos y trámites, reserva citas y capta nuevos clientes las 24 horas.",
+        "Un asistente de IA para tu gestoría: explica tus servicios y tarifas, responde en cualquier idioma, reserva primeras reuniones y capta nuevos clientes, día y noche.",
     },
     badge: "Gestorías",
     titleA: "Tus clientes reciben respuesta al instante.",
-    titleB: "También a las 22:00.",
-    body: "Los clientes se informan por la tarde, por la noche y en fin de semana. Si no contestas, escriben a la siguiente gestoría. Con Mooi Assistent respondes cada duda, reservas citas y captas contactos, día y noche.",
+    titleB: "También a las 22:00, en su propio idioma.",
+    body: "Los emprendedores buscan gestoría por la tarde y en fin de semana. Si no contestas, preguntan a la siguiente. Con Klerk IA tu asistente explica tus servicios y tarifas, responde en español, inglés, rumano o cualquier otro idioma, y reserva una primera reunión.",
     primary: "Prueba gratis 14 días",
     secondary: "Habla con el asistente",
-    bullets: ["Sin tarjeta de crédito", "En marcha en 30 minutos", "Cancela cuando quieras"],
+    bullets: ["14 días gratis", "En marcha en 30 minutos", "Cancela cuando quieras"],
     chat: {
       title: "El asistente de IA inteligente",
       subtitle: "de tu gestoría · Pregúntame lo que quieras",
-      greeting:
-        "¡Hola! Soy el asistente de la gestoría. ¿En qué puedo ayudarte?",
-      quickReplies: ["Alta de autónomo", "Pedir una cita", "Documentos del IVA", "Pedir presupuesto"],
+      greeting: "¡Hola! Soy el asistente de la gestoría. ¿En qué te puedo ayudar?",
+      quickReplies: ["¿Cuánto cuesta?", "Darme de alta como autónomo", "Declaración del IVA", "Pedir una primera reunión"],
       placeholder: "Escribe o pulsa el micrófono…",
       conversations: [
         {
-          question: "Quiero darme de alta como autónomo, ¿me ayudáis?",
-          answer: "Claro que sí. Me cuentas a qué te dedicas y preparo tu presupuesto para el alta ahora mismo.",
-          result: "Presupuesto creado",
+          question: "¿Cuánto cuesta que me llevéis la contabilidad como autónomo?",
+          answer: "Depende de tu forma jurídica. Para autónomos, las cuotas empiezan en 59 € al mes. ¿Qué tipo de negocio tienes?",
+          result: "Tarifa indicada",
         },
         {
-          question: "Necesito una cita para revisar mi declaración de la renta.",
-          answer: "Sin problema. Tengo hueco el jueves a las 10:00 o a las 12:30. ¿Cuál te va mejor?",
-          result: "Cita reservada",
+          question: "Quiero empezar como autónomo. ¿Me podéis ayudar?",
+          answer: "Claro. Nos encargamos del alta y de tu contabilidad. ¿Qué día te viene bien para una primera reunión? Te la reservo.",
+          result: "Primera reunión reservada",
         },
         {
-          question: "¿Qué documentos necesito para el IVA del trimestre?",
-          answer: "Las facturas emitidas y recibidas del trimestre y los extractos del banco. Puedes enviármelos aquí y se los paso a tu gestor.",
-          result: "Consulta resuelta",
+          question: "Hello, can you help me with my tax return in Spain?",
+          answer: "Yes, of course. We can file your tax return. Are you self-employed (autónomo) or do you have a company (S.L.)?",
+          result: "Pregunta respondida en inglés",
         },
         {
-          question: "¿Podéis llevarme la contabilidad de mi empresa?",
-          answer: "Sí. Cuéntame a qué se dedica y cuántas facturas tenéis al mes, y te preparo un presupuesto a medida.",
-          result: "Contacto enviado al CRM",
+          question: "¿También hacéis las nóminas?",
+          answer: "Sí. ¿Cuántos empleados tienes? Así te digo el precio por nómina.",
+          result: "Solicitud de presupuesto",
         },
       ],
     },
@@ -257,33 +262,33 @@ export const es = {
       title: "¿Te suena?",
       items: [
         {
-          title: "Clientes que se pierden fuera de horario",
-          text: "Alguien quiere darse de alta como autónomo a las 21:30 y tiene una duda. Nadie contesta. Al día siguiente ya ha escrito a otra gestoría.",
+          title: "Solicitudes que se pierden fuera de horario",
+          text: "Alguien que empieza busca gestoría a las 21:30 y tiene una duda. Nadie contesta. A la mañana siguiente ya está hablando con otra gestoría.",
         },
         {
-          title: "Horas perdidas con las mismas preguntas",
-          text: "Plazos del IVA, documentos para la renta, cuota de autónomos: tu equipo responde lo mismo decenas de veces por semana. Tiempo que debería ir a asesorar.",
+          title: "Las mismas preguntas, cada día",
+          text: "Cuánto cuesta, qué incluye, cuánto tiempo me comprometo, me hacéis el IVA. Tu equipo responde lo mismo decenas de veces por semana.",
         },
         {
-          title: "Las consultas se acumulan en campaña",
-          text: "En la campaña de la renta o en el cierre trimestral no das abasto. Mientras atiendes a un cliente, otro espera respuesta, se cansa y se va a otra gestoría.",
+          title: "Clientes que no hablan tu idioma",
+          text: "Muchos emprendedores se sienten más cómodos en su propio idioma. Quien no recibe respuesta en su idioma, sigue buscando.",
         },
       ],
     },
     solution: {
-      title: "Así lo resuelve Mooi Assistent",
+      title: "Así lo resuelve Klerk IA",
       items: [
         {
-          title: "Capta clientes, día y noche",
-          text: "El asistente atiende a cada visitante en cualquier momento, resuelve su duda y recoge sus datos para que tu equipo le contacte. Tú descansas, él trabaja.",
+          title: "Conoce tus servicios y tarifas",
+          text: "El asistente lee tu web e indica el precio por servicio y por forma jurídica, como autónomo o S.L. Tú no tienes que rellenar nada.",
         },
         {
-          title: "Citas reservadas automáticamente",
-          text: "Mira tu agenda, propone huecos realmente libres y reserva la cita al instante. Sin cadenas de correos para quedar.",
+          title: "Habla el idioma de tu cliente",
+          text: "Responde en español, inglés, rumano o cualquier otro idioma, según lo que escriba o diga el emprendedor.",
         },
         {
-          title: "Respuesta inmediata a las dudas frecuentes",
-          text: "Plazos, documentos, trámites, horarios: responde con la información de tu gestoría. Tu equipo se queda con el asesoramiento que de verdad importa.",
+          title: "Primeras reuniones y solicitudes, día y noche",
+          text: "Reserva una primera reunión o recoge una solicitud, y tú recibes al momento un correo con el nombre, el teléfono y lo que busca el emprendedor.",
         },
       ],
     },
@@ -292,30 +297,30 @@ export const es = {
       title: "Preguntas de las gestorías",
       items: [
         {
-          q: "¿Puede responder sobre los servicios de mi gestoría?",
-          a: "Sí. Rastrea tu web y aprende tus servicios, y tú puedes añadir tus propios documentos, tarifas y condiciones. Si no sabe algo, lo dice con honestidad y recoge los datos para que tu equipo conteste.",
+          q: "¿Conoce mis servicios y tarifas?",
+          a: "Sí. Lee tu web, incluidas tus tarifas y servicios. Si falta algo o no es correcto, puedes completarlo en tu panel.",
         },
         {
-          q: "¿Cómo reserva las citas?",
-          a: "Se conecta a tu agenda y ve tu disponibilidad. El cliente elige un hueco que os venga bien a los dos, sin intervención de tu equipo.",
+          q: "¿Habla otros idiomas?",
+          a: "Sí. Responde en el idioma en el que escribe el emprendedor, como inglés o rumano.",
         },
         {
-          q: "¿Sirve para una gestoría pequeña?",
-          a: "Sí. Justo las gestorías pequeñas ganan más: estás disponible como una grande sin contratar a nadie más. En marcha en 30 minutos.",
+          q: "¿Qué pasa con una solicitud?",
+          a: "Recibes al momento un correo con los datos del emprendedor y lo que preguntó, y también lo ves en tu panel.",
         },
         {
-          q: "¿Cómo lo añado a mi web?",
-          a: "Con una línea de código que pegas en tu web, o con un plugin. No hace falta ningún conocimiento técnico.",
+          q: "¿Cómo lo pongo en mi web?",
+          a: "Con una línea de código que pegas en tu web, o con un plugin para WordPress. No hacen falta conocimientos técnicos.",
         },
         {
           q: "¿Qué pasa con la protección de datos?",
-          a: "Los datos se guardan en servidores de la UE y solo se usan para responder en tu gestoría, nunca para entrenar modelos públicos.",
+          a: "Los datos se guardan en servidores de la UE y solo se usan para responder en nombre de tu gestoría, nunca para entrenar modelos públicos.",
         },
       ],
     },
     cta: {
       title: "Que tu asistente atienda a los clientes mientras tú asesoras",
-      body: "Ponlo en marcha en minutos. 14 días gratis, sin tarjeta de crédito.",
+      body: "En marcha en minutos. 14 días gratis. Cancela cuando quieras.",
       button: "Empieza la prueba gratis",
     },
   },
