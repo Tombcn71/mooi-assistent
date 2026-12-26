@@ -239,6 +239,28 @@
       max-width: 100%;
       white-space: nowrap;
     }
+    .header-actions .header-cta {
+      min-height: 34px;
+      padding: 0 12px;
+      gap: 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .header-actions .header-cta svg {
+      display: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .header-inner .header-actions {
+      gap: 8px;
+    }
+    .header-actions .header-cta {
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+    .header-inner .brand {
+      gap: 6px;
+    }
   }
   .hero-eyebrow .status-dot {
     background: #ffffff;
