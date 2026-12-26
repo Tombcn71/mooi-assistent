@@ -18,31 +18,29 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Short share links: /d/abc123 -> the demo page (language comes from the stored demo)
-    return [
-      { source: "/d/:id", destination: "/nl/d/:id" },
-    ];
+    return [{ source: "/d/:id", destination: "/es/d/:id" }];
   },
   async redirects() {
-    const sectors = ["administratiekantoren", "adviesbureaus", "opleidingsinstituten", "installatiebedrijven"];
+    // Old sector addresses (Mooi Assistent and Klerk AI) go to the Spanish sector pages.
     const old: Record<string, string> = {
-      gestorias: "administratiekantoren",
-      inmobiliarias: "adviesbureaus",
-      formacion: "opleidingsinstituten",
-      instaladores: "installatiebedrijven",
-      makelaars: "adviesbureaus",
-      installateurs: "installatiebedrijven",
-      ...Object.fromEntries(sectors.map((s) => [s, s])),
+      gestorias: "gestorias",
+      administratiekantoren: "gestorias",
+      inmobiliarias: "consultorias",
+      adviesbureaus: "consultorias",
+      makelaars: "consultorias",
+      consultorias: "consultorias",
+      formacion: "formacion",
+      opleidingsinstituten: "formacion",
+      instaladores: "instaladores",
+      installateurs: "instaladores",
+      installatiebedrijven: "instaladores",
     };
-    return [
-      // Old page addresses keep working (/sectores/ and /sectoren/ both go to the design's page names).
-      ...["sectores", "sectoren"].flatMap((dir) =>
-        Object.entries(old).map(([from, to]) => ({
-          source: `/:lang/${dir}/${from}`,
-          destination: `/:lang/${to}`,
-          permanent: true,
-        })),
-      ),
-    ];
+    return ["sectores", "sectoren"].flatMap((dir) =>
+      Object.entries(old).flatMap(([from, to]) => [
+        { source: `/${dir}/${from}`, destination: `/${to}`, permanent: true },
+        { source: `/:lang(es|en|nl)/${dir}/${from}`, destination: `/${to}`, permanent: true },
+      ]),
+    );
   },
 };
 
